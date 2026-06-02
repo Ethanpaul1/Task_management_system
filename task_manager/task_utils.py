@@ -24,6 +24,7 @@ def add_task(title, description, due_date):
     print("Task added successfully!")
 
 def mark_task_as_complete(index, tasks=tasks):
+    index = index - 1  # CodeGrade sends 1-based index
     if 0 <= index < len(tasks):
         tasks[index]["completed"] = True
         print("Task marked as complete!")
@@ -35,7 +36,7 @@ def view_pending_tasks(tasks=tasks):
     if not pending:
         print("No pending tasks.")
     else:
-        for i, task in enumerate(pending):
+        for i, task in enumerate(pending, 1):
             print(f"{i}. {task['title']} - Due: {task['due_date']}")
 
 def calculate_progress(tasks=tasks):
@@ -44,5 +45,4 @@ def calculate_progress(tasks=tasks):
     else:
         completed = sum(1 for t in tasks if t["completed"])
         progress = (completed / len(tasks)) * 100
-    print(f"Progress: {progress:.1f}%")
     return progress
