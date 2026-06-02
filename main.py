@@ -57,7 +57,11 @@ def main():
 
         elif choice == "4":
             print("\n--- Task Progress ---")
-            calculate_progress(tasks)
+            progress = calculate_progress(tasks)
+            if len(tasks) == 0:
+                print("No tasks created yet.")
+            else:
+                print(f"Progress: {progress:.1f}%")
 
         elif choice == "5":
             print("\nThank you for using Task Management System. Goodbye!")
