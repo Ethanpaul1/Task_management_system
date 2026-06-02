@@ -8,20 +8,20 @@ from task_manager.validation import (
 tasks = []
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        return
-    if not validate_task_description(description):
-        return
-    if not validate_due_date(due_date):
-        return
-    task = {
-        "title": title,
-        "description": description,
-        "due_date": due_date,
-        "completed": False
-    }
-    tasks.append(task)
-    print("Task added successfully!")
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+        task = {
+            "title": title,
+            "description": description,
+            "due_date": due_date,
+            "completed": False
+        }
+        tasks.append(task)
+        print("Task added successfully!")
+    except ValueError as e:
+        print(str(e))
 
 def mark_task_as_complete(index, tasks=tasks):
     index = index - 1  # CodeGrade sends 1-based index
